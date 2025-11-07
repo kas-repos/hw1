@@ -1,0 +1,24 @@
+<html>
+  <body>
+    <h1>Hello World</h1>
+    <a href="https://google.com" id="myLink">Перейти на Google</a>
+
+    <script>
+        //setTimeout(() => { document.body.style.backgroundColor = "red"; }, 3000);
+        const link = document.getElementById('myLink');
+
+        link.addEventListener('click', function(event) {
+          event.preventDefault();
+          alert('Посилання не буде відкрито! ' + link.getAttribute("href"));
+        });
+
+        document.body.addEventListener("mouseup", (event) =>{
+            if(event.button === 2) 
+            {
+              event.preventDefault();
+              alert("2nd mouse button clicked");
+            }
+        });
+    </script>
+  </body>
+</html>

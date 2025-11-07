@@ -1,0 +1,143 @@
+<!--
+<html>
+<body>
+<div id="myDiv">Привіт!</div>
+<button id="btn">Змінити колір</button>
+
+<script>
+const div = document.getElementById('myDiv');
+const btn = document.getElementById('btn');
+
+btn.addEventListener('click', () => {
+    div.style.color = 'red'; // змінює текст на червоний
+    div.style.backgroundColor = 'yellow'; // фон жовтий
+    div.style.fontSize = '24px'; // розмір шрифту
+});
+</script>
+</body>
+</html>
+-->
+
+<!--
+<html>
+<head>
+<style>
+.active {
+    color: white;
+    background-color: green;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div id="myDiv">Привіт!</div>
+<button id="btn">Активувати стиль</button>
+
+<script>
+const div = document.getElementById('myDiv');
+const btn = document.getElementById('btn');
+
+btn.addEventListener('click', () => {
+    div.classList.toggle('active'); // додає або видаляє клас
+});
+</script>
+</body>
+</html>
+-->
+
+<!--
+<html>
+<head>
+<style>
+.active {
+    color: white;
+    background-color: green;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div id="myDiv">Привіт!</div>
+<button id="btn">Активувати стиль</button>
+
+<script>
+const div = document.getElementById('myDiv');
+const style = window.getComputedStyle(div);
+
+console.log(style.color);
+console.log(style.backgroundColor);
+</script>
+</body>
+</html>
+-->
+
+<!--
+<html>
+<head>
+<style>
+.active {
+    color: white;
+    background-color: green;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div id="myDiv">Привіт!</div>
+<button id="btn">Активувати стиль</button>
+
+<script>
+const style = document.createElement('style');
+style.textContent = `
+    #myDiv {
+        border: 2px solid red;
+        padding: 10px;
+    }
+`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>
+-->
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Плавна анімація стилів</title>
+    <style>
+        #box {
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+            transition: all 0.5s ease; /* додаємо плавний перехід для всіх властивостей */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="box"></div>
+    <button id="animateBtn">Змінити стиль</button>
+
+    <script>
+        const box = document.getElementById('box');
+        const button = document.getElementById('animateBtn');
+
+        button.addEventListener('click', () => {
+            // Перевіряємо поточний колір і змінюємо стиль відповідно
+            if (box.style.backgroundColor === 'blue') {
+                box.style.backgroundColor = 'red';
+                box.style.width = '200px';
+                box.style.height = '200px';
+                box.style.borderRadius = '50%';
+            } else {
+                box.style.backgroundColor = 'blue';
+                box.style.width = '100px';
+                box.style.height = '100px';
+                box.style.borderRadius = '0';
+            }
+        });
+    </script>
+
+</body>
+</html>

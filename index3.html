@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <title>Вставка тексту через Selection & Range</title>
+    <style>
+      #editable {
+        width: 400px;
+        min-height: 100px;
+        border: 1px solid #888;
+        padding: 10px;
+      }
+      button {
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <h3>Редагований блок</h3>
+    <div id="editable" contenteditable="true">
+      Спробуй клацнути всередину цього блоку і натисни кнопку нижче, щоб вставити текст.
+    </div>
+
+    <button id="insertBtn">Вставити текст у курсор</button>
+
+    <script>
+        const insertBtn = document.getElementById('insertBtn');
+        const editable = document.getElementById('editable');
+
+        insertBtn.onclick = () => {
+          const selection = window.getSelection();
+
+          if (!selection.rangeCount) return;
+
+          const range = selection.getRangeAt(0);
+          
+          const newText = document.createTextNode(" [Вставлений текст] ");
+          
+          range.insertNode(newText);
+
+          range.setStartAfter(newText);
+          range.collapse(true);
+          
+          selection.removeAllRanges();
+          selection.addRange(range);
+          
+          editable.focus();
+        };
+    </script>
+
+  </body>
+</html>

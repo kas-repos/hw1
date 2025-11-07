@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Робота з document і links</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    a { display: block; margin: 5px 0; color: darkblue; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    #output { margin-top: 15px; padding: 10px; background: #f5f5f5; }
+  </style>
+</head>
+<body>
+  <h1 id="main-title">Знайомство з об’єктами Document і Link</h1>
+
+  <p>Ось кілька посилань:</p>
+  <a href="https://google.com">Google</a>
+  <div>
+        <a href="https://example.com">Example</a>
+  </div>
+  <a href="https://wikipedia.org">Wikipedia</a>
+
+  <div id="output"></div>
+
+  <script>
+    console.log("Заголовок сторінки:", document.title);
+    document.title = "JS: Document і Links"; // змінюємо заголовок
+
+    const title = document.getElementById("main-title");
+    title.textContent = "Робота з об’єктами Document і Links";
+
+    const links = document.links; // колекція всіх <a> з href
+    const output = document.getElementById("output");
+
+    output.innerHTML = `<strong>На сторінці знайдено ${links.length} посилання:</strong><br>`;
+    for (let i = 0; i < links.length; i++) {
+      output.innerHTML += `${i + 1}. <em>${links[i].text}</em> → ${links[i].href}<br>`;
+    }
+
+    links[0].text = "Google (оновлено)";
+    links[0].href = "https://www.google.com/search?q=JavaScript";
+  </script>
+</body>
+</html>

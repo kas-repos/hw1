@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <title>Selection & Range приклад</title>
+    <style>
+      p {
+        width: 400px;
+        padding: 10px;
+        border: 1px solid #aaa;
+      }
+      button {
+        margin: 10px 5px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <p id="text">
+      Це приклад тексту, з яким ми будемо працювати за допомогою об’єктів 
+      <b>Selection</b> і <b>Range</b> у JavaScript.
+    </p>
+
+    <button id="selectBtn">Виділити весь текст</button>
+    <button id="showBtn">Показати, що виділено</button>
+    <button id="clearBtn">Зняти виділення</button>
+
+    <script>
+        const p = document.getElementById('text');
+        const selectBtn = document.getElementById('selectBtn');
+        const showBtn = document.getElementById('showBtn');
+        const clearBtn = document.getElementById('clearBtn');
+
+        selectBtn.onclick = () => {
+          const range = document.createRange();
+          range.selectNodeContents(p);
+
+          const selection = window.getSelection();
+          selection.removeAllRanges(); // очищуємо старе виділення
+          selection.addRange(range);   // додаємо нове
+        };
+
+        showBtn.onclick = () => {
+          const selection = window.getSelection();
+          alert("Ви виділили:\n\n" + selection.toString());
+        };
+
+        clearBtn.onclick = () => {
+          window.getSelection().removeAllRanges();
+        };
+    </script>
+
+  </body>
+</html>
